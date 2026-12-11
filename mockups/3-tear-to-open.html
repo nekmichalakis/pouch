@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pouch. – Concept 3: Tear to Open</title>
+<link rel="stylesheet" href="pouch.css">
+<style>
+body{background:var(--kraft) radial-gradient(#a8753b25 1px,transparent 1px) 0 0/5px 5px}
+body.locked{overflow:hidden;height:100svh}
+
+/* ---------- sealed pouch intro ---------- */
+#seal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--kraft) radial-gradient(#a8753b25 1px,transparent 1px) 0 0/5px 5px;transition:opacity .5s .55s}
+#seal.open{opacity:0;pointer-events:none}
+#tear{--p:0;position:relative;height:min(80svh,150vw);aspect-ratio:9/15;max-width:92vw;margin-top:-4vh}
+.part{position:absolute;inset:0;filter:drop-shadow(0 10px 0 #0002)}
+.part .foil{height:100%;padding:clamp(10px,2.6vw,18px)}
+.part .liquid{height:100%}
+#partA{transform-origin:100% 14%;transform:translateY(calc(var(--p)*-8px)) rotate(calc(var(--p)*-13deg))}
+#seal.open #partA{transition:transform .9s cubic-bezier(.5,0,.8,.4)}
+#seal.open #partB{transition:transform .9s cubic-bezier(.6,-.2,.7,.3)}
+.open #partA{transform:translate(55vw,-70vh) rotate(55deg)}
+.open #partB{transform:translateY(120vh) rotate(-4deg)}
+.logo{position:absolute;left:50%;top:44%;width:74%;transform:translate(-50%,-50%);z-index:5}
+.qr{position:absolute;left:50%;bottom:9%;width:25%;transform:translateX(-50%);z-index:5}
+.crimp{position:absolute;left:0;right:0;top:0;height:14%;z-index:6;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#0000000f 0 3px,#ffffff30 3px 6px)}
+.cutline{position:absolute;left:3%;right:3%;top:14%;border-top:3px dashed var(--ink);z-index:7;opacity:.55;pointer-events:none}
+#handle{position:absolute;z-index:20;top:14%;left:calc(var(--p)*100%);transform:translate(calc(var(--p)*-100% - 6px),-50%);
+  border:3px solid var(--ink);background:var(--yel);color:var(--ink);font:900 italic 14px var(--heavy);letter-spacing:1px;text-transform:uppercase;
+  padding:10px 14px 10px 12px;border-radius:99px 0 0 99px;box-shadow:3px 3px var(--ink);cursor:grab;touch-action:none;user-select:none;white-space:nowrap}
+#handle:active{cursor:grabbing}
+.hint{position:absolute;left:0;right:0;bottom:calc(100% + 6px);text-align:center}
+#tear .tip{position:absolute;left:0;right:0;top:calc(100% + 14px);text-align:center;font:900 italic 13px var(--heavy);letter-spacing:2px;text-transform:uppercase;animation:nudge 1.1s ease-in-out infinite alternate}
+@keyframes nudge{to{transform:translateX(10px)}}
+.open #tear .tip{display:none}
+
+/* ---------- inside: menu of mini pouches ---------- */
+.page{max-width:980px;margin:0 auto;padding:30px 14px 70px}
+header{text-align:center;margin-bottom:14px}
+header img{width:min(58vw,270px);margin:auto}
+header p{margin:2px 0 14px;letter-spacing:3px;font-size:13px}
+.about{max-width:620px;margin:0 auto 36px;background:var(--cream);border:3px solid var(--ink);box-shadow:4px 4px var(--ink);padding:14px 18px;font-weight:bold;line-height:1.5}
+.title{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.title h2{margin:0;font-size:clamp(30px,8vw,52px);background:var(--ink);color:var(--yel);padding:2px 14px;transform:rotate(-1.5deg);text-shadow:3px 3px var(--red)}
+.title span{flex:1;border-top:3px dotted var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 14px;margin-bottom:46px}
+@media(min-width:700px){.shelf{grid-template-columns:repeat(3,1fr);gap:26px 20px}}
+@media(min-width:960px){.shelf{grid-template-columns:repeat(4,1fr)}}
+.mini{--c:#ff8a1f;position:relative;border:3px solid var(--ink);border-radius:16px;padding:0 6px 7px;transform:rotate(var(--r,0deg));transition:transform .25s;
+  background:radial-gradient(#0003 1px,transparent 1.3px) 0 0/4px 4px,linear-gradient(115deg,#f2f2f2,#a9abad 30%,#f7f7f7 50%,#9b9d9f 75%,#e8e8e8);box-shadow:3px 5px 0 #0003}
+.mini:hover{transform:rotate(0) translateY(-5px) scale(1.03)}
+.mini .seal{height:15px;margin:0 -6px 5px;border-bottom:2px solid #0005;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,#0002 0 2px,#fff3 2px 5px)}
+.mini .liq{position:relative;overflow:hidden;border:2.5px solid var(--ink);border-radius:9px;min-height:178px;display:flex;align-items:flex-end;padding:8px;
+  background:radial-gradient(#0000001c 1px,transparent 1.3px) 0 0/5px 5px,radial-gradient(120% 80% at 25% 8%,color-mix(in srgb,var(--c) 72%,#fff),var(--c) 70%,color-mix(in srgb,var(--c) 85%,#000))}
+.mini .foam{height:50px;--fd:20px}
+.mini .foam::before{height:24px}
+.mini .lab{position:relative;z-index:4;width:100%;background:var(--cream);border:2px solid var(--ink);padding:8px 9px 9px;box-shadow:2px 2px var(--ink)}
+.mini h3{margin:0 0 4px;font-size:clamp(14px,3.8vw,18px);line-height:1}
+.mini p{margin:0;font-size:clamp(11px,2.9vw,13px);line-height:1.3}
+.mini .gl{position:absolute;left:7px;top:34px;width:8px;height:40%;background:linear-gradient(#fffa,#fff0);border-radius:6px;transform:skewX(-8deg);z-index:3}
+.contact-block{background:var(--cream);border:3px solid var(--ink);box-shadow:4px 4px var(--ink);padding:18px 20px;max-width:520px}
+footer{text-align:center;font-weight:bold;margin-top:36px}footer a{color:inherit}
+.reseal{position:fixed;right:10px;bottom:10px;z-index:40;border:3px solid var(--ink);background:var(--yel);font:900 italic 12px var(--heavy);padding:8px 12px;border-radius:99px;box-shadow:2px 2px var(--ink);cursor:pointer;text-transform:uppercase}
+</style></head>
+<body class="locked">
+<a class="mockup-tag" style="left:auto;right:8px;bottom:60px" href="index.html">← mockups · 3/4</a>
+
+<div id="seal">
+  <div id="tear">
+    <div class="part" id="partB">
+      <div class="foil"><div class="liquid" id="front">
+        <div class="glare"></div><div class="glare r"></div>
+        <div class="crimp"></div>
+        <div id="f"></div><div id="r"></div>
+        <img class="logo" src="logo.png" alt="Pouch. cocktails">
+        <div class="qr" id="qrcode"></div>
+      </div></div>
+    </div>
+    <div class="part" id="partA"></div>
+    <div class="cutline"></div>
+    <button id="handle" aria-label="Tear open the pouch">✂ Tear</button>
+    <div class="tip">drag to tear open →</div>
+  </div>
+</div>
+
+<div class="page">
+  <header><img src="logo.png" alt="Pouch. cocktails"><p>BY IMBUE BAR</p></header>
+  <div class="about">Two friends, one idea. Everything handcrafted, batch by batch. Easy: rip the pouch by hand. Fast. Cheers to big events, private parties, beach parties and yachts. Cocktails anywhere!</div>
+  <section id="classics"><div class="title"><h2 class="heavy">Classics</h2><span></span></div><div class="shelf" data-k="classics"></div></section>
+  <section id="signatures"><div class="title"><h2 class="heavy">Signatures</h2><span></span></div><div class="shelf" data-k="signatures"></div></section>
+  <section id="contact"><div class="title"><h2 class="heavy">Contact us!</h2><span></span></div><div class="contact-block"><strong class="heavy" style="font-size:22px">Let’s get the party started.</strong><div id="c" style="margin-top:8px"></div></div></section>
+  <footer>Good times. In a Pouch.<br><a href="https://www.instagram.com/pouch_cocktails/">@pouch_cocktails</a></footer>
+</div>
+<button class="reseal" id="reseal" hidden>↺ Reseal</button>
+
+<script src="pouch.js"></script>
+<script>
+/* menu of mini pouches, each tinted to its drink */
+$$('[data-k]').forEach(m=>MENU[m.dataset.k].forEach(([n,d],i)=>{
+  const el=document.createElement('article');el.className='mini';
+  el.style.cssText=`--c:${COLORS[n]};--r:${[-1.6,1.2,-.8,1.8,-1.2,.9][i%6]}deg`;
+  el.innerHTML=`<div class="seal"></div><div class="liq"><div class="gl"></div><div class="fm"></div><div class="rs"></div><div class="lab"><h3 class="drink-name">${n}</h3><p>${d}</p></div></div>`;
+  m.appendChild(el);
+  foam($('.fm',el),{depth:30,n:16,min:4,max:11,color:COLORS[n]});
+  rise($('.rs',el),{n:5,min:4,max:9,color:COLORS[n]});
+}));
+$('#c').innerHTML=CONTACT;
+
+/* ----- sealed pouch ----- */
+qr($('#qrcode'));
+foam($('#f'),{depth:90,n:80,min:7,max:24});
+rise($('#r'),{n:26,min:6,max:22});
+const seal=$('#seal'),tear=$('#tear'),A=$('#partA'),B=$('#partB'),h=$('#handle');
+const clone=B.firstElementChild.cloneNode(true);A.appendChild(clone);  // second copy = the strip that tears off
+const Y=14,N=26,pts=[];for(let i=0;i<=N;i++)pts.push([i/N*100,Y+(i%2?1.1:-1.1)]);
+const fmt=a=>a.map(([x,y])=>`${x}% ${y}%`).join(',');
+B.style.clipPath=`polygon(${fmt(pts)},100% 100%,0 100%)`;
+A.style.clipPath=`polygon(0 0,100% 0,${fmt(pts.slice().reverse())})`;
+let p=0;const set=v=>{p=v;tear.style.setProperty('--p',v)};
+function anim(to,done){const from=p,t0=performance.now(),d=380;(function s(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);set(from+(to-from)*e);k<1?requestAnimationFrame(s):done&&done()})(t0)}
+function openIt(){seal.classList.add('open');$('#reseal').hidden=false;setTimeout(()=>{document.body.classList.remove('locked');scrollTo(0,0)},700)}
+function finish(){anim(1,openIt)}
+let drag=false;
+h.addEventListener('pointerdown',e=>{drag=true;h.setPointerCapture(e.pointerId)});
+h.addEventListener('pointermove',e=>{if(!drag)return;const r=tear.getBoundingClientRect();set(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)))});
+const end=()=>{if(!drag)return;drag=false;p>.55?finish():anim(0)};
+h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();finish()}});
+h.addEventListener('click',()=>{if(p<.05)finish()});   // plain tap also works
+$('#reseal').addEventListener('click',()=>{$('#reseal').hidden=true;document.body.classList.add('locked');seal.classList.remove('open');set(0)});
+</script></body></html>

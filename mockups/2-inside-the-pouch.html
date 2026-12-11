@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pouch. – Concept 2: Inside the Pouch</title>
+<link rel="stylesheet" href="pouch.css">
+<style>
+html{background:#c9ccce}
+body{min-height:100vh;
+  background:
+    radial-gradient(#0000001c 1px,transparent 1.3px) 0 0/5px 5px,
+    radial-gradient(120% 70% at 25% 8%,#ffa73f,#ff7d16 55%,#f2680a) fixed;}
+/* fixed foil frame: you're looking out from inside the pouch */
+.hole{position:fixed;inset:16px;border-radius:26px;z-index:30;pointer-events:none;
+  box-shadow:0 0 0 3px var(--ink),0 0 0 100vmax #c9ccce,inset 0 0 50px #8a330066}
+.rim{position:fixed;inset:0;z-index:31;pointer-events:none;border:3px solid var(--ink);border-radius:0}
+.streak{position:fixed;z-index:32;pointer-events:none;background:linear-gradient(#fff,#fff0);border-radius:6px;width:6px}
+.streak.a{left:4px;top:18%;height:26%}.streak.b{right:5px;top:58%;height:22%;background:linear-gradient(#fff0,#fff)}
+.fx{position:fixed;inset:16px;border-radius:26px;overflow:hidden;pointer-events:none;z-index:0}
+.fx.top{z-index:2}
+.fx .glare{position:absolute;left:5%;top:20%;width:20px;height:30%;transform:skewX(-8deg);border-radius:12px;background:linear-gradient(#fff8,#fff0)}
+#r{position:absolute;inset:0}#f{position:absolute;inset:0;bottom:auto;height:160px;z-index:3}
+.fx .foam{--fd:64px}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:clamp(100px,18vh,150px) 34px 150px}
+header{text-align:center;margin-bottom:34px}
+header img{width:min(70vw,340px);margin:auto}
+header p{letter-spacing:3px;font-size:13px;margin:0}
+.about{background:var(--cream);border:3px solid var(--ink);border-radius:18px;padding:16px 20px;font-weight:bold;line-height:1.5;font-size:clamp(15px,3.6vw,19px);box-shadow:4px 5px 0 #0004;margin-bottom:22px}
+.dive{text-align:center;font:900 italic 14px var(--heavy);letter-spacing:2px;text-transform:uppercase;animation:bob 1.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(8px)}}
+section{padding-top:64px;scroll-margin-top:30px}
+h2{margin:0 0 6px;font-size:clamp(46px,13vw,92px);line-height:.9;color:var(--cream);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink)}
+.count{font:900 12px var(--heavy);letter-spacing:2px;margin:0 0 14px}
+.row{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:15px 0;border-top:3px dotted var(--ink)}
+.row:last-child{border-bottom:3px dotted var(--ink)}
+.num{font:900 italic 15px var(--heavy);width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--yel);display:grid;place-items:center}
+.row h3{margin:0 0 3px;font-size:clamp(20px,5vw,28px);line-height:1}
+.row p{margin:0;line-height:1.35;font-size:clamp(14px,3.5vw,17px)}
+.contact-block{background:var(--cream);border:3px solid var(--ink);border-radius:18px;padding:18px 20px;box-shadow:4px 5px 0 #0004}
+footer{text-align:center;margin-top:40px;font-weight:bold}footer a{color:inherit}
+/* bubble nav */
+.bn{position:fixed;z-index:40;left:50%;bottom:30px;transform:translateX(-50%);display:flex;gap:10px}
+.bn a{width:clamp(62px,17vw,78px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;text-decoration:none;color:var(--ink);
+  font:900 italic clamp(9px,2.5vw,11px)/1.05 var(--heavy);text-transform:uppercase;border:3px solid var(--ink);
+  background:radial-gradient(circle at 32% 26%,#fff 0 9%,#fff0 11%),radial-gradient(circle at 50% 60%,#ffe9a8,#ffc860);
+  box-shadow:3px 4px 0 #0004;transition:transform .25s,background .25s;animation:float 3.4s ease-in-out infinite alternate}
+.bn a:nth-child(2){animation-delay:-.8s}.bn a:nth-child(3){animation-delay:-1.6s}.bn a:nth-child(4){animation-delay:-2.4s}
+@keyframes float{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+.bn a.on{background:radial-gradient(circle at 32% 26%,#fff 0 9%,#fff0 11%),radial-gradient(circle at 50% 60%,#ffe14d,#ffb300);scale:1.12}
+</style></head>
+<body>
+<a class="mockup-tag" style="bottom:110px" href="index.html">← mockups · 2/4</a>
+<div class="fx"><div class="glare"></div><div id="r"></div></div><div class="fx top"><div id="f"></div></div>
+<div class="hole"></div><div class="rim"></div><i class="streak a"></i><i class="streak b"></i>
+<div class="wrap">
+  <header id="about"><img src="logo.png" alt="Pouch. cocktails"><p>BY IMBUE BAR</p></header>
+  <div class="about">Two friends, one idea. Everything handcrafted, batch by batch. Easy: rip the pouch by hand. Fast. Cheers to big events, private parties, beach parties and yachts. Cocktails anywhere!</div>
+  <div class="dive">dive in ↓</div>
+  <section id="classics"><h2 class="heavy">Classics</h2><p class="count">08 POUCHES</p><div data-k="classics"></div></section>
+  <section id="signatures"><h2 class="heavy">Signa&shy;tures</h2><p class="count">05 POUCHES</p><div data-k="signatures"></div></section>
+  <section id="contact"><h2 class="heavy">Say hi</h2><div class="contact-block"><strong class="heavy" style="font-size:22px">Let’s get the party started.</strong><div id="c" style="margin-top:8px"></div></div></section>
+  <footer>Good times. In a Pouch.<br><a href="https://www.instagram.com/pouch_cocktails/">@pouch_cocktails</a></footer>
+</div>
+<nav class="bn"><a href="#about">About</a><a href="#classics">Classics</a><a href="#signatures">Signa-<br>tures</a><a href="#contact">Say hi</a></nav>
+<script src="pouch.js"></script>
+<script>
+$$('[data-k]').forEach(m=>MENU[m.dataset.k].forEach(([n,d],i)=>m.insertAdjacentHTML('beforeend',`<div class="row"><div class="num">${String(i+1).padStart(2,'0')}</div><div><h3 class="drink-name">${n}</h3><p>${d}</p></div></div>`)));
+$('#c').innerHTML=CONTACT;
+foam($('#f'),{depth:110,n:85,min:8,max:30});
+rise($('#r'),{n:34,min:8,max:34});
+const links=$$('.bn a'),secs=$$('header,section');
+addEventListener('scroll',()=>{let id=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.5)id=s.id});
+ if(innerHeight+scrollY>=document.body.scrollHeight-4)id='contact';
+ links.forEach(a=>a.classList.toggle('on',a.hash==='#'+id))},{passive:true});
+</script></body></html>

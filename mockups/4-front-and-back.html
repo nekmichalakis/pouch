@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pouch. – Concept 4: Front & Back</title>
+<link rel="stylesheet" href="pouch.css">
+<style>
+body{background:#e9e4d8 radial-gradient(#00000014 1px,transparent 1.3px) 0 0/6px 6px}
+.hero{padding:26px 12px 10px;text-align:center}
+.hero small{display:block;letter-spacing:3px;font-size:12px;margin-bottom:14px}
+.stagewrap{perspective:1600px;display:flex;justify-content:center}
+.flip{position:relative;width:min(86vw,400px);aspect-ratio:9/16;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1);cursor:pointer;animation:hint 2.4s ease-in-out 1s 2}
+.flip.back{transform:rotateY(180deg);animation:none}
+@keyframes hint{0%,100%{transform:rotateY(0)}30%{transform:rotateY(-14deg)}60%{transform:rotateY(8deg)}}
+.side{position:absolute;inset:0;container-type:inline-size;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 14px 0 #0002)}
+.side.bk{transform:rotateY(180deg)}
+.side .foil{height:100%;padding:4cqw}.side .liquid{height:100%}
+.side .foam{--fd:40px}
+.flogo{position:absolute;left:50%;top:44%;width:76%;transform:translate(-50%,-50%);z-index:5}
+.fqr{position:absolute;left:50%;bottom:7%;width:25%;transform:translateX(-50%);z-index:5}
+.ftag{position:absolute;left:0;right:0;bottom:2.4%;text-align:center;z-index:5;font:900 italic 3cqw var(--heavy);letter-spacing:.3cqw;text-transform:uppercase}
+/* back: instruction panels */
+.steps{position:absolute;inset:11cqw 5cqw 28cqw;z-index:5;display:flex;flex-direction:column}
+.step{flex:1;display:grid;grid-template-columns:30cqw 1fr;gap:3cqw;align-items:center;border-bottom:.5cqw dotted var(--ink);text-align:left}
+.step:last-child{border:0}
+.ic{font-size:11cqw;text-align:center;filter:grayscale(1) contrast(1.6) drop-shadow(.4cqw .4cqw 0 #19151133)}
+.step h4{margin:0;font:900 4.4cqw/1.05 var(--heavy);text-transform:uppercase}
+.step h4 em{display:block;font-style:normal;font-size:3.2cqw;letter-spacing:.3cqw;opacity:.8}
+.step p{margin:.8cqw 0 0;font-size:3cqw;line-height:1.25;font-weight:bold}
+.bqr{position:absolute;left:50%;bottom:6cqw;width:21cqw;transform:translateX(-50%);z-index:5}
+.flipbtn{margin:18px auto 0;display:inline-block;border:3px solid var(--ink);background:var(--yel);font:900 italic 13px var(--heavy);text-transform:uppercase;padding:10px 18px;border-radius:99px;box-shadow:3px 3px var(--ink);cursor:pointer}
+@media(min-width:1000px){
+  .flip{width:auto;aspect-ratio:auto;transform:none!important;animation:none;display:flex;gap:46px;cursor:default}
+  .side{position:relative;inset:auto;width:400px;aspect-ratio:9/16;container-type:inline-size;backface-visibility:visible;transform:none!important}
+  .side:first-child{transform:rotate(-2deg)!important}.side.bk{transform:rotate(1.5deg)!important}
+  .flipbtn{display:none}
+}
+/* menu pouch, instruction-panel style */
+.menuwrap{max-width:900px;margin:30px auto 0;padding:0 12px 50px}
+.menuwrap .foil{padding:clamp(10px,3vw,22px)}
+.menuwrap .liquid{padding:clamp(70px,14vw,96px) clamp(14px,4vw,40px) 30px}
+.in{position:relative;z-index:4}
+.menuwrap .foam{--fd:56px}
+.about{font-weight:bold;line-height:1.5;font-size:clamp(15px,3.6vw,18px);text-align:center;margin:0 0 20px}
+.shd{display:flex;align-items:baseline;gap:10px;background:var(--ink);color:var(--yel);padding:8px 14px;margin:22px 0 0;transform:rotate(-.8deg)}
+.shd h2{margin:0;font-size:clamp(26px,7vw,40px)}.shd span{font:900 11px var(--heavy);letter-spacing:2px;opacity:.8}
+.grid{display:grid;grid-template-columns:1fr}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr;column-gap:34px}}
+.row{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;padding:14px 0;border-bottom:3px dotted var(--ink)}
+.no{font:900 italic 12px var(--heavy);text-align:center;line-height:1}
+.no b{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 2px;border-radius:50%;border:3px solid var(--ink);background:var(--cream);font-size:18px;font-style:normal;box-shadow:2px 2px var(--ink)}
+.row h3{margin:0 0 3px;font-size:clamp(18px,4.6vw,23px);line-height:1}
+.row p{margin:0;font-size:clamp(13px,3.4vw,15px);line-height:1.35}
+.contact-block{margin-top:26px;background:var(--cream);border:3px solid var(--ink);box-shadow:4px 4px var(--ink);padding:16px 18px}
+footer{text-align:center;font-weight:bold;padding:0 0 40px}footer a{color:inherit}
+</style></head>
+<body>
+<a class="mockup-tag" href="index.html">← mockups · 4/4</a>
+<div class="hero">
+  <small>BY IMBUE BAR · TAP THE POUCH TO FLIP</small>
+  <div class="stagewrap"><div class="flip" id="flip">
+    <div class="side"><div class="foil"><div class="liquid">
+      <div class="glare"></div><div class="glare r"></div><div class="ff"></div><div class="rr"></div>
+      <img class="flogo" src="logo.png" alt="Pouch. cocktails"><div class="fqr" id="q1"></div>
+    </div></div></div>
+    <div class="side bk"><div class="foil"><div class="liquid">
+      <div class="glare"></div><div class="glare r"></div><div class="ff"></div><div class="rr"></div>
+      <div class="steps">
+        <div class="step"><div class="ic">🍊</div><div><h4><em>Step 1</em>Fresh from the start</h4><p>We make our own cordials from fresh fruits &amp; vegetables.</p></div></div>
+        <div class="step"><div class="ic">🥃</div><div><h4><em>Step 2</em>Perfectly measured</h4><p>We precisely measure the spirits, cordials &amp; water.</p></div></div>
+        <div class="step"><div class="ic">🧃</div><div><h4><em>Step 3</em>Pouch it!</h4><p>We fill each pouch and seal in the freshness.</p></div></div>
+        <div class="step"><div class="ic">✂️</div><div><h4><em>Step 4</em>Tear &amp; open</h4><p>Tear open your pouch. No tools needed.</p></div></div>
+        <div class="step"><div class="ic">🥂</div><div><h4><em>Step 5</em>Share &amp; enjoy!</h4><p>Get together with friends and enjoy a fresh cocktail in seconds.</p></div></div>
+      </div>
+      <div class="bqr" id="q2"></div>
+    </div></div></div>
+  </div></div>
+  <button class="flipbtn" id="btn">Flip the pouch ↻</button>
+</div>
+
+<div class="menuwrap"><div class="foil"><div class="liquid">
+  <div class="glare"></div><div class="glare r"></div><div id="mf"></div><div id="mr"></div>
+  <div class="in">
+    <p class="about">Two friends, one idea. Everything handcrafted, batch by batch. Easy: rip the pouch by hand. Fast. Cheers to big events, private parties, beach parties and yachts. Cocktails anywhere!</p>
+    <div class="shd"><h2 class="heavy">Classics</h2><span>08 POUCHES</span></div><div class="grid" data-k="classics"></div>
+    <div class="shd"><h2 class="heavy">Signatures</h2><span>05 POUCHES</span></div><div class="grid" data-k="signatures"></div>
+    <div class="contact-block"><strong class="heavy" style="font-size:22px">Let’s get the party started.</strong><div id="c" style="margin-top:8px"></div></div>
+  </div>
+</div></div></div>
+<footer>Good times. In a Pouch.<br><a href="https://www.instagram.com/pouch_cocktails/">@pouch_cocktails</a></footer>
+
+<script src="pouch.js"></script>
+<script>
+$$('[data-k]').forEach(m=>MENU[m.dataset.k].forEach(([n,d],i)=>m.insertAdjacentHTML('beforeend',`<div class="row"><div class="no"><b>${i+1}</b></div><div><h3 class="drink-name">${n}</h3><p>${d}</p></div></div>`)));
+$('#c').innerHTML=CONTACT;
+$$('.side .ff').forEach(e=>foam(e,{depth:80,n:70,min:6,max:20}));
+$$('.side .rr').forEach(e=>rise(e,{n:20,min:6,max:20}));
+foam($('#mf'),{depth:100,n:90,min:7,max:26});rise($('#mr'),{n:34,min:6,max:24});
+qr($('#q1'));qr($('#q2'));
+const fl=$('#flip');const tog=()=>fl.classList.toggle('back');
+fl.addEventListener('click',tog);$('#btn').addEventListener('click',tog);
+</script></body></html>

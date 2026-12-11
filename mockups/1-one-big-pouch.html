@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pouch. – Concept 1: One Big Pouch</title>
+<link rel="stylesheet" href="pouch.css">
+<style>
+body{background:var(--kraft)}
+body{background-image:radial-gradient(#a8753b25 1px,transparent 1px);background-size:5px 5px}
+.tabs{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:4px;padding:8px 4px;background:var(--kraft);border-bottom:3px solid var(--ink)}
+.tabs a{color:inherit;text-decoration:none;font:900 italic clamp(11px,2.8vw,16px) var(--heavy);text-transform:uppercase;padding:9px 9px;border:2px solid transparent}
+.tabs a.on,.tabs a:hover{background:var(--yel);border-color:var(--ink);transform:skew(-5deg)}
+.stage{max-width:820px;margin:0 auto;padding:22px 10px 60px}
+.liquid{padding:clamp(16px,4vw,38px);padding-top:clamp(70px,16vw,110px);min-height:70vh}
+.in{position:relative;z-index:4}
+header{text-align:center;margin-bottom:26px}
+header img{width:min(66vw,320px);margin:auto}
+header p{margin:2px 0 0;letter-spacing:3px;font-size:14px}
+.about{background:var(--cream);border:3px solid var(--ink);box-shadow:4px 4px var(--ink);padding:16px 18px;font-size:clamp(15px,3.6vw,19px);line-height:1.5;font-weight:bold;transform:rotate(-.6deg);margin-bottom:34px}
+h2{display:inline-block;margin:10px 0 16px;background:var(--ink);color:var(--yel);font-size:clamp(28px,7vw,48px);padding:4px 16px;transform:rotate(-2deg);text-shadow:3px 3px var(--red)}
+section{scroll-margin-top:70px;margin-bottom:30px}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:13px}
+.drink{background:var(--cream);border:3px solid var(--ink);box-shadow:4px 4px var(--ink);padding:14px 16px}
+#signatures .drink{background:var(--yel)}
+.drink:nth-child(odd){transform:rotate(-.5deg)}.drink:nth-child(even){transform:rotate(.5deg)}
+.drink h3{margin:0 0 6px;font-size:21px}
+.drink p{margin:0;line-height:1.4;font-size:14px}
+.contact-block{background:var(--cream);border:3px solid var(--ink);box-shadow:4px 4px var(--ink);padding:16px 18px}
+.contact-block h3{margin:0 0 6px;font-size:22px}
+footer{text-align:center;padding:22px 0 0;font-weight:bold}
+footer a{color:inherit}
+@media(max-width:460px){.menu{grid-template-columns:1fr}}
+</style></head>
+<body>
+<a class="mockup-tag" href="index.html">← mockups · 1/4</a>
+<nav class="tabs"><a href="#about">About</a><a href="#classics">Classics</a><a href="#signatures">Signatures</a><a href="#contact">Contact</a></nav>
+<main class="stage"><div class="foil"><div class="liquid" id="pouch">
+  <div class="glare"></div><div class="glare r"></div>
+  <div id="f"></div><div id="r"></div>
+  <div class="in">
+    <header><img src="logo.png" alt="Pouch. cocktails"><p>BY IMBUE BAR</p></header>
+    <section id="about"><div class="about">Two friends, one idea. Everything handcrafted, batch by batch. Easy: rip the pouch by hand. Fast. Cheers to big events, private parties, beach parties and yachts. Cocktails anywhere!</div></section>
+    <section id="classics"><h2 class="heavy">Classics</h2><div class="menu" data-k="classics"></div></section>
+    <section id="signatures"><h2 class="heavy">Signatures</h2><div class="menu" data-k="signatures"></div></section>
+    <section id="contact"><h2 class="heavy">Contact us!</h2><div class="contact-block"><h3 class="heavy">Let’s get the party started.</h3><div id="c"></div></div></section>
+  </div>
+</div></div>
+<footer>Good times. In a Pouch.<br><a href="https://www.instagram.com/pouch_cocktails/">@pouch_cocktails</a></footer>
+</main>
+<script src="pouch.js"></script>
+<script>
+$$('.menu').forEach(m=>MENU[m.dataset.k].forEach(([n,d])=>m.insertAdjacentHTML('beforeend',`<article class="drink"><h3 class="drink-name">${n}</h3><p>${d}</p></article>`)));
+$('#c').innerHTML=CONTACT;$('#c').className='contact-block-inner';
+$('#c').querySelectorAll('a').forEach(a=>a.style.cssText='display:block;color:inherit;font-weight:bold;padding:6px 0');
+foam($('#f'),{depth:95,n:90,min:7,max:26});
+rise($('#r'),{n:36,min:6,max:24});
+const links=$$('.tabs a'),secs=$$('section');
+addEventListener('scroll',()=>{let id=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<120)id=s.id});links.forEach(a=>a.classList.toggle('on',a.hash==='#'+id))},{passive:true});
+</script></body></html>
